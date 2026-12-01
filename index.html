@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floristería El Jardín de Ana | Flores y detalles</title>
+<meta name="description" content="Ramos, arreglos y flores para toda ocasión con entrega a domicilio. Pide por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--verde:#6d5f8f; --verde-osc:#4a3f66;
+--rosa:#c46a4c;  --rosa-claro:#fbeae3;
+--crema:#f6f3fb; --papel:#ffffff;
+--texto:#34304a; --suave:#7a7691;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--texto);background:var(--papel);line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+
+/* ENCABEZADO */
+.topbar{background:var(--verde);color:#fff;font-size:.88rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+header.nav{background:var(--crema);position:sticky;top:0;z-index:50;border-bottom:1px solid #e4dccb}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo img{height:84px;mix-blend-mode:multiply;display:block}
+nav ul{list-style:none;display:flex;gap:6px;align-items:center}
+nav li{position:relative}
+nav li>a{display:block;padding:10px 14px;font-weight:700;color:var(--verde);border-radius:999px;transition:background .2s}
+nav li>a:hover{background:var(--rosa-claro)}
+.sub{display:none;position:absolute;top:100%;left:0;min-width:210px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(44,64,32,.18);padding:8px;list-style:none}
+nav li:hover .sub,nav li:focus-within .sub{display:block}
+.sub a{display:block;padding:9px 12px;border-radius:8px;font-size:.95rem}
+.sub a:hover{background:var(--crema)}
+.burger{display:none;background:none;border:2px solid var(--verde);color:var(--verde);border-radius:10px;font-size:1.4rem;padding:2px 10px;cursor:pointer}
+
+/* HERO / SLIDER */
+.hero{position:relative;overflow:hidden;background:var(--verde-osc);min-height:500px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .9s}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:var(--fondo);background-size:cover;background-position:center}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,48,24,.78),rgba(32,48,24,.15))}
+.slide .wrap{position:relative;z-index:2;color:#fff;padding-top:90px;padding-bottom:90px}
+.slide h1{font-size:clamp(2.1rem,5vw,3.8rem);max-width:640px;margin-bottom:14px}
+.slide p{font-size:1.15rem;max-width:520px;margin-bottom:26px}
+.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer}
+.dots button.on{background:#fff}
+.btn{display:inline-block;background:var(--rosa);color:#fff;font-weight:700;padding:13px 28px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,background .2s}
+.btn:hover{background:#9c4558;transform:translateY(-2px)}
+.btn.borde{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+.btn.borde:hover{background:var(--verde);color:#fff}
+
+/* BENEFICIOS */
+.beneficios{background:var(--rosa-claro);padding:26px 0}
+.beneficios .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;text-align:center}
+.beneficios b{display:block;color:var(--verde);font-family:'Fraunces',serif;font-size:1.1rem}
+.beneficios span{font-size:.93rem;color:var(--suave)}
+
+/* SECCIONES Y TARJETAS */
+section.cat{padding:70px 0 20px}
+.cab{text-align:center;max-width:640px;margin:0 auto 38px}
+.cab h2{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--verde);margin-bottom:8px}
+.cab p{color:var(--suave)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border-radius:20px 20px 20px 4px;overflow:hidden;box-shadow:0 6px 22px rgba(63,90,46,.12);display:flex;flex-direction:column;border-top:4px solid var(--rosa)}
+.card .foto{aspect-ratio:1/1;background:linear-gradient(135deg,var(--rosa-claro),var(--crema));display:grid;place-items:center;font-size:4.5rem;position:relative}
+.card .foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.etiqueta{position:absolute;top:12px;left:12px;background:var(--verde);color:#fff;font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:999px;z-index:2}
+.card .info{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.1rem;color:var(--verde)}
+.card p{font-size:.92rem;color:var(--suave);flex:1}
+.precio{font-weight:700;font-size:1.15rem}
+.precio s{color:var(--suave);font-weight:400;font-size:.95rem;margin-right:6px}
+.card .btn{text-align:center;padding:10px 16px;font-size:.95rem;margin-top:8px}
+
+/* NOSOTROS */
+.nosotros{background:var(--crema);margin-top:70px;padding:70px 0}
+.nosotros .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.nosotros h2{color:var(--verde);font-size:2.1rem;margin-bottom:14px}
+.nosotros p+p{margin-top:12px}
+.nosotros .logo-grande{background:#fff;border-radius:50%;padding:18px;box-shadow:0 10px 30px rgba(63,90,46,.15)}
+.nosotros .logo-grande img{width:100%;display:block;border-radius:50%}
+
+/* MAPA Y CONTACTO */
+.contacto{padding:70px 0}
+.contacto .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:34px}
+.contacto h2{color:var(--verde);font-size:2rem;margin-bottom:14px}
+.contacto li{list-style:none;margin-bottom:10px}
+.mapa{border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(63,90,46,.18);min-height:340px}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0}
+.redes{display:flex;gap:10px;margin-top:18px}
+.redes a{width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem;transition:background .2s}
+.redes a:hover{background:var(--rosa)}
+
+footer{background:var(--verde-osc);color:#dfe6d6;text-align:center;padding:26px 20px;font-size:.9rem}
+
+/* WHATSAPP FLOTANTE */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#25d366;color:#fff;border-radius:999px;padding:13px 20px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+
+@media(max-width:860px){
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:var(--crema);display:none;padding:10px 20px 20px;border-bottom:1px solid #e4dccb}
+  nav.abierto{display:block}
+  nav ul{flex-direction:column;align-items:stretch}
+  .sub{position:static;display:block;box-shadow:none;background:transparent;padding:0 0 0 14px}
+  .logo img{height:64px}
+  .nosotros .wrap,.contacto .wrap{grid-template-columns:1fr}
+  .nosotros .logo-grande{max-width:300px;margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== AJUSTES VISUALES ===== */
+body,h1,h2,h3,.btn,nav li>a,.beneficios b{font-family:'Poppins',sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+
+/* Banner: título más grande y botón más visible */
+.slide h1{font-size:clamp(2.4rem,6vw,4.4rem);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.slide p{font-size:1.25rem}
+.btn{padding:15px 34px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.dots{bottom:76px}
+
+/* Beneficios: tarjetas blancas que flotan sobre el banner */
+.beneficios{background:transparent;margin-top:-56px;position:relative;z-index:5;padding:0 0 10px}
+.beneficios .wrap>div{background:#fff;border-radius:18px;padding:24px 16px;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+
+/* Secciones: fondos alternados y título con detalle */
+section.cat{padding:70px 0}
+#catalogo section.cat:nth-child(even){background:var(--crema)}
+.cab h2::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--rosa);margin:14px auto 0}
+
+/* Tarjetas: reaccionan al mouse */
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.card .foto img{transition:transform .5s}
+.card:hover .foto img{transform:scale(1.08)}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span id="tb-tel"></span><span id="tb-mail"></span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><img src="logo.png" alt="Floristería El Jardín de Ana"></a>
+  <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('abierto')">☰</button>
+  <nav><ul id="menu"></ul></nav>
+</div></header>
+
+<div class="hero" id="inicio"></div>
+<div class="dots" id="dots" style="position:relative;display:none"></div>
+
+<div class="beneficios"><div class="wrap">
+  <div><b>Entrega a domicilio</b><span>El mismo día en pedidos antes del mediodía</span></div>
+  <div><b>Flores frescas</b><span>Armadas cuando haces tu pedido</span></div>
+  <div><b>Pide por WhatsApp</b><span>Te atendemos y confirmamos al instante</span></div>
+  <div><b>Tarjeta con dedicatoria</b><span>Sin costo en todos los arreglos</span></div>
+</div></div>
+
+<main id="catalogo"></main>
+
+<section class="nosotros" id="nosotros"><div class="wrap">
+  <div>
+    <h2>Flores hechas con calma</h2>
+    <p>En El Jardín de Ana armamos cada ramo a mano, con flores escogidas esa misma mañana. Nos gusta que el arreglo parezca sacado de un jardín, no de una fábrica.</p>
+    <p>Cuéntanos para quién es y en qué ocasión, y te ayudamos a elegir los colores y el tamaño.</p>
+    <p style="margin-top:22px"><a class="btn" id="btn-nosotros" href="#">Hablar con Ana</a></p>
+  </div>
+  <div class="logo-grande"><img src="logo.jpg" alt="Logo El Jardín de Ana"></div>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="wrap">
+  <div>
+    <h2>Visítanos</h2>
+    <ul id="datos"></ul>
+    <div class="redes" id="redes"></div>
+  </div>
+  <div class="mapa"><iframe id="mapa" loading="lazy" title="Ubicación en Google Maps" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+
+<footer id="pie"></footer>
+<a class="wa" id="wa-flotante" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+/* ============================================================
+   1) CONFIGURACIÓN: cambia SOLO este bloque para cada cliente
+   ============================================================ */
+const CONFIG = {
+  nombre: "Floristería El Jardín de Ana",
+  whatsapp: "573000000000",            // código de país + número, sin + ni espacios
+  email: "contacto@eljardindeana.com",
+  direccion: "Cra. 10 #15-20, Pasto, Nariño",   // se usa también para el mapa
+  horario: "Lunes a sábado 8:00 a.m. – 7:00 p.m.",
+  moneda: "COP",
+  redes: {                              // deja "" para ocultar una red
+    instagram: "https://instagram.com/",
+    facebook:  "https://facebook.com/",
+    tiktok:    "https://tiktok.com/"
+  },
+  slides: [
+    { titulo: "Flores que llegan con cariño", texto: "Ramos y arreglos armados a mano, con entrega a domicilio.", boton: "Ver arreglos", enlace: "#rosas",
+      fondo: "url('rositas.hermosas.jpg')" },
+    { titulo: "Para cada ocasión", texto: "Cumpleaños, aniversarios, grados y agradecimientos.", boton: "Ver ocasiones", enlace: "#ocasiones",
+      fondo: "url('/rosasrojas.jpg')" },
+    { titulo: "Un detalle que se recuerda", texto: "Agrega chocolates, peluches o globos a tu ramo.", boton: "Ver detalles", enlace: "#detalles",
+      fondo: "url('rosasteamo.jpg')" }
+  ]
+};
+
+/* ============================================================
+   2) CATÁLOGO: agrega, quita o copia tarjetas aquí
+   foto: "img/rosas1.jpg" (si lo dejas vacío sale un emoji)
+   oferta: precio anterior (opcional)
+   ============================================================ */
+const CATEGORIAS = [
+  { id:"rosas", titulo:"Ramos de rosas", sub:"Clásicos que nunca fallan", productos:[
+    { nombre:"Ramo 12 rosas rojas", desc:"Papel kraft y lazo, con tarjeta.", precio:120000, foto:"imagen1.jpg", emoji:"🌹" },
+    { nombre:"Ramo 24 rosas rosadas", desc:"Con follaje de eucalipto.", precio:210000, oferta:240000, foto:"imagen2.jpg", emoji:"🌷" },
+    { nombre:"Ramo 50 rosas premium", desc:"Envoltura negra y gypsophila.", precio:390000, foto:"imagen3.jpg", emoji:"💐" },
+    { nombre:"Rosa eterna en cúpula", desc:"Dura años, sin cuidados.", precio:95000, foto:"imagen13.jpg", emoji:"🥀" }
+  ]},
+  { id:"ocasiones", titulo:"Flores por ocasión", sub:"Cumpleaños, aniversarios y más", productos:[
+    { nombre:"Arreglo de cumpleaños", desc:"Gerberas, margaritas y globo.", precio:150000, foto:"imagen4.jpg", emoji:"🎉" },
+    { nombre:"Arreglo de aniversario", desc:"Rosas y lirios en base de cerámica.", precio:230000, foto:"imagen5.jpg", emoji:"💕" },
+    { nombre:"Girasoles alegres", desc:"Ramo de 8 girasoles.", precio:130000, oferta:150000, foto:"imagen6.jpg", emoji:"🌻" },
+    { nombre:"Flores para grados", desc:"Ramo con cinta personalizada.", precio:140000, foto:"imagen7.jpg", emoji:"🎓" }
+  ]},
+  { id:"detalles", titulo:"Flores con detalles", sub:"Súmale un regalo a tu ramo", productos:[
+    { nombre:"Ramo con chocolates", desc:"Rosas y caja de bombones.", precio:185000, foto:"imagen8.jpg", emoji:"🍫" },
+    { nombre:"Ramo con peluche", desc:"Peluche mediano y flores mixtas.", precio:175000, foto:"imagen9.jpg", emoji:"🧸" },
+    { nombre:"Frutero floral", desc:"Frutas frescas y flores.", precio:200000, foto:"imagen10.jpg", emoji:"🍓" },
+    { nombre:"Caja de flores", desc:"Caja redonda con 15 rosas.", precio:160000, foto:"imagen11.jpg", emoji:"🎁" }
+  ]},
+  { id:"condolencias", titulo:"Condolencias", sub:"Acompañamos con respeto", productos:[
+    { nombre:"Corona fúnebre", desc:"Flores blancas, con cinta.", precio:260000, foto:"imagen12.jpg", emoji:"🕊️" },
+    { nombre:"Arreglo de condolencias", desc:"Lirios y crisantemos.", precio:180000, foto:"imagen13.jpg", emoji:"🤍" }
+  ]}
+];
+
+/* ============================================================
+   3) CÓDIGO AUTOMÁTICO (no necesitas tocarlo)
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const pesos = n => "$ " + n.toLocaleString("es-CO");
+const wa = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+// Encabezado
+$("#tb-tel").textContent = "📞 +" + CONFIG.whatsapp;
+$("#tb-mail").textContent = "✉ " + CONFIG.email;
+$("#menu").innerHTML =
+  `<li><a href="#inicio">Inicio</a></li>` +
+  `<li><a href="#catalogo">Catálogo ▾</a><ul class="sub">` +
+    CATEGORIAS.map(c => `<li><a href="#${c.id}">${c.titulo}</a></li>`).join("") +
+  `</ul></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li>`;
+document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => $("nav").classList.remove("abierto")));
+
+// Slider
+const hero = $("#inicio"); let actual = 0, timer;
+hero.innerHTML = CONFIG.slides.map((s,i) =>
+  `<div class="slide ${i?'':'on'}" style="--fondo:${s.fondo}"><div class="wrap">
+     <h1>${s.titulo}</h1><p>${s.texto}</p><a class="btn" href="${s.enlace}">${s.boton}</a></div></div>`).join("") +
+  `<div class="dots" id="puntos">` + CONFIG.slides.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Diapositiva ${i+1}" data-i="${i}"></button>`).join("") + `</div>`;
+$("#dots").remove();
+function ir(i){
+  const sl = hero.querySelectorAll(".slide"), pt = hero.querySelectorAll("#puntos button");
+  sl[actual].classList.remove("on"); pt[actual].classList.remove("on");
+  actual = (i + sl.length) % sl.length;
+  sl[actual].classList.add("on"); pt[actual].classList.add("on");
+}
+hero.querySelectorAll("#puntos button").forEach(b => b.onclick = () => { ir(+b.dataset.i); clearInterval(timer); });
+timer = setInterval(() => ir(actual+1), 6000);
+
+// Catálogo
+$("#catalogo").innerHTML = CATEGORIAS.map(c => `
+  <section class="cat" id="${c.id}"><div class="wrap">
+    <div class="cab"><h2>${c.titulo}</h2><p>${c.sub}</p></div>
+    <div class="grid">` + c.productos.map(p => `
+      <article class="card">
+        <div class="foto">${p.oferta?'<span class="etiqueta">Oferta</span>':''}
+          ${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : `<span aria-hidden="true">${p.emoji||"💐"}</span>`}
+        </div>
+        <div class="info"><h3>${p.nombre}</h3><p>${p.desc}</p>
+          <div class="precio">${p.oferta?`<s>${pesos(p.oferta)}</s>`:""}${pesos(p.precio)}</div>
+          <a class="btn" target="_blank" rel="noopener"
+             href="${wa(`Hola, quiero pedir: ${p.nombre} (${pesos(p.precio)}). ¿Está disponible?`)}">Pedir por WhatsApp</a>
+        </div>
+      </article>`).join("") + `</div></div></section>`).join("");
+
+// Contacto, mapa y redes
+$("#btn-nosotros").href = wa("Hola, quisiera una asesoría para elegir flores.");
+$("#wa-flotante").href = wa("Hola, necesito ayuda con un pedido de flores.");
+$("#datos").innerHTML = `<li>📍 ${CONFIG.direccion}</li><li>🕘 ${CONFIG.horario}</li><li>📞 +${CONFIG.whatsapp}</li><li>✉ ${CONFIG.email}</li>`;
+$("#mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.direccion) + "&output=embed";
+const etiquetas = { instagram:"IG", facebook:"FB", tiktok:"TT" };
+$("#redes").innerHTML = Object.entries(CONFIG.redes).filter(([,u]) => u)
+  .map(([k,u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${etiquetas[k]||k}</a>`).join("") +
+  `<a href="${wa("Hola 👋")}" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>`;
+$("#pie").textContent = `© ${new Date().getFullYear()} ${CONFIG.nombre} · Todos los derechos reservados`;
+</script>
+</body>
+</html>
